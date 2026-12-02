@@ -182,26 +182,5 @@
     function show(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));el.querySelector('.fig-detail').textContent=layers[i][3];}
     buttons.forEach((b,i)=>['focus','pointerenter','click'].forEach(evt=>b.addEventListener(evt,()=>show(i))));show(1);
   }
-  function allocator(){
-    const el=root(8),mechanisms=[
-      {name:'Fast VLA',q:.65,t:.05},
-      {name:'Efficient / Streaming WAM',q:.85,t:.40},
-      {name:'Frontier RUA + Harness',q:.98,t:2}
-    ];
-    const presets=[['Stable scene',.1],['Routine manipulation',1],['Tipping glass / sudden slip',2.2]];
-    el.innerHTML='<div class="urgency"><label for="urgency">Environmental urgency λ(s)</label><output for="urgency" id="lambda"></output></div><input id="urgency" type="range" min="0" max="2.5" step=".01" value="1"><div class="limits"><span>0.00 s⁻¹</span><span>2.50 s⁻¹</span></div><div class="preset-row">'+presets.map(([n,v])=>`<button type="button">${n} · λ=${v.toFixed(1)}</button>`).join('')+'</div><div class="scores">'+mechanisms.map(m=>`<div class="score"><div class="score-line"><strong>${m.name}</strong><span class="choice-tag" hidden>Optimal choice</span><output></output></div><div class="track"><div></div></div><div class="score-params">Q = ${m.q.toFixed(2)} &nbsp; / &nbsp; τ = ${m.t*1000} ms</div></div>`).join('')+'</div><p class="sr-only" aria-live="polite"></p><p class="fig-note demo-note">* This demonstration uses exponential time discounting and hypothetical parameters to illustrate how sensitivity to delay affects module selection.</p>';
-    const input=el.querySelector('input'), rows=[...el.querySelectorAll('.score')],buttons=[...el.querySelectorAll('button')];
-    function compute(){
-      const lambda=Number(input.value), scores=mechanisms.map(m=>m.q*Math.exp(-lambda*m.t)),winner=scores.indexOf(Math.max(...scores));
-      el.querySelector('#lambda').value=lambda.toFixed(2)+' s⁻¹';input.setAttribute('aria-valuetext',lambda.toFixed(2)+' per second');
-      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(lambda===presets[i][1])));
-      rows.forEach((row,i)=>{
-        const best=i===winner;row.classList.toggle('winner',best);row.querySelector('.choice-tag').hidden=!best;
-        row.querySelector('output').value=scores[i].toFixed(3);row.querySelector('.track div').style.width=(scores[i]*100)+'%';
-      });
-      el.querySelector('.sr-only').textContent='Highest-utility mechanism: '+mechanisms[winner].name;
-    }
-    buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{input.value=presets[i][1];compute();}));input.addEventListener('input',compute);compute();
-  }
-  frontier();breadth();timeline();landscape();loop();episode();architecture();allocator();
+  frontier();breadth();timeline();landscape();loop();episode();architecture();
 })();
