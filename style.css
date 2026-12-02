@@ -48,6 +48,7 @@ button{background:transparent;border:1px solid var(--line)}
 .article-head{padding-bottom:27px}.article-head h2{font:300 clamp(36px,4vw,66px)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance;margin:0 0 15px}.article-head p{font-size:16px;color:var(--soft)}
 .abstract{margin-top:12px;padding:24px clamp(19px,3vw,36px);background:var(--panel);border:1px solid var(--fine)}
 .abstract strong:first-child{font:12px var(--mono);letter-spacing:.12em}.abstract p,.chapter blockquote p{margin:0}
+#perspective-film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:clamp(20px,3vw,36px);background:var(--paper);scroll-margin-top:calc(var(--mast) + 20px)}
 .chapter{padding-top:clamp(56px,6.5vw,98px);scroll-margin-top:0}
 .chapter h2{font:300 clamp(35px,3.7vw,61px)/1.04 var(--display);letter-spacing:-.035em;padding-top:32px;border-top:1px solid var(--line);margin-top:0;margin-bottom:36px;text-wrap:balance}
 .chapter h3{font:400 clamp(21px,2vw,30px)/1.35 var(--display),sans-serif;letter-spacing:-.022em;margin-top:40px;margin-bottom:18px}
