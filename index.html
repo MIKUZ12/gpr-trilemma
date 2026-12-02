@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151515">
+<title>The Embodied Intelligence Trilemma: From Foundation Models to Foundation Systems</title><meta name="description" content="Generalization, Precision, and Reactivity in a World That Never Stops. An interactive Perspective on the GPR Pareto frontier and the transition from foundation models to foundation systems.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/lib/katex.min.css"><link rel="stylesheet" href="style.css">
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="reader.js"></script><script defer src="figures.js"></script>
+</head><body>
+<a class="skip" href="#reading">Skip to article</a>
+<header class="mast"><a class="brand" href="#cover" aria-label="GPR Pareto · Back to cover"><svg viewBox="0 0 35 35" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.05" transform="rotate(-26 17.5 17.5)"><ellipse cx="17.5" cy="17.5" rx="16" ry="11.5"/><ellipse cx="17.5" cy="17.02" rx="13.75" ry="9.9"/><ellipse cx="17.5" cy="16.54" rx="11.5" ry="8.3"/><ellipse cx="17.5" cy="16.06" rx="9.25" ry="6.699999999999999"/><ellipse cx="17.5" cy="15.58" rx="7" ry="5.1"/><ellipse cx="17.5" cy="15.1" rx="4.75" ry="3.5"/></g></svg><span>GPR <i>//</i> PARETO</span></a>
+<nav class="top-nav" aria-label="Chapter navigation"><a href="#chapter-1"><span>01</span> Intro</a><a href="#chapter-2"><span>02</span> Trilemma</a><a href="#chapter-3"><span>03–05</span> Dimensions</a><a href="#chapter-6"><span>06</span> Shifts</a><a href="#chapter-7"><span>07</span> Agentic RL</a><a href="#chapter-8"><span>08</span> Conclusion</a></nav>
+<button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">Contents <span aria-hidden="true">＋</span></button>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Article contents" hidden><a href="#chapter-1"><span>01</span>Introduction</a>
+<a href="#chapter-2"><span>02</span>GPR trilemma</a>
+<a href="#chapter-3"><span>03</span>Generalization</a>
+<a href="#chapter-4"><span>04</span>Precision</a>
+<a href="#chapter-5"><span>05</span>Reactivity</a>
+<a href="#chapter-6"><span>06</span>Paradigm shifts</a>
+<a href="#chapter-7"><span>07</span>Agentic RL</a>
+<a href="#chapter-8"><span>08</span>Conclusion</a></nav><div class="reading-progress" aria-hidden="true"></div></header>
+<main><div class="cover-track" id="cover"><section class="cover" aria-labelledby="cover-title" lang="en">
+<div class="surface-frame" aria-hidden="true"><img class="surface-still" src="assets/frontier.webp" alt="" fetchpriority="high"></div>
+<div class="surface-key"><i></i> GPR Pareto frontier</div><svg class="hero-axis" viewBox="0 0 90 65" aria-hidden="true"><g stroke="currentColor" stroke-width=".8" fill="none"><path d="M39 44V12M39 44L72 34M39 44L16 54"/><circle cx="39" cy="44" r="2" fill="currentColor"/></g><g fill="currentColor" font-size="10" font-family="monospace"><text x="36" y="9">G</text><text x="76" y="35">P</text><text x="7" y="60">R</text></g></svg>
+<div class="hero-copy"><div class="eyebrow"><span class="key-line"></span>Perspective · Embodied AI · 2026</div>
+<h1 id="cover-title">The Embodied<br>Intelligence Trilemma.</h1>
+<p>Generalization, Precision, and Reactivity in a World That Never Stops.</p></div>
+<div class="cover-footer"><span>From foundation models to foundation systems</span><a href="#reading">Scroll to enter <span class="arrow" aria-hidden="true">↓</span></a></div>
+<div class="passage" aria-hidden="true"><p>To know the right action is not enough.</p><p>The physical world never pauses while the model is thinking.</p></div>
+</section></div>
+<article class="reading" id="reading"><div class="reader-layout"><aside class="reader-index" aria-label="Reading contents"><div class="index-head">Contents <span id="percent">0%</span></div><nav><a href="#chapter-1"><span>01</span>Introduction</a>
+<a href="#chapter-2"><span>02</span>GPR trilemma</a>
+<a href="#chapter-3"><span>03</span>Generalization</a>
+<a href="#chapter-4"><span>04</span>Precision</a>
+<a href="#chapter-5"><span>05</span>Reactivity</a>
+<a href="#chapter-6"><span>06</span>Paradigm shifts</a>
+<a href="#chapter-7"><span>07</span>Agentic RL</a>
+<a href="#chapter-8"><span>08</span>Conclusion</a></nav><a class="back" href="#cover">↑ &nbsp; Back to cover</a></aside><div class="manuscript">
+<header class="article-head"><h2 lang="en">The Embodied Intelligence Trilemma: From Foundation Models to Foundation Systems</h2><p lang="en">Generalization, Precision, and Reactivity in a World That Never Stops</p></header><blockquote class="abstract">
+<p><strong>TL;DR</strong><br>
+A robot can understand an unfamiliar task, know the motion it requires, and still miss the moment to act. Under finite compute, data, and physical time, <strong>generalization, precision, and reactivity</strong> compete for resources. Vision-language-action models (VLAs), world-action models (WAMs), and robot-use agents (RUAs) built around a foundation model and a harness each extend a different part of the GPR Pareto frontier. We argue for a <strong>Foundation System</strong> that coordinates these capabilities across time scales. This shifts the learning problem from <em>Learning to Act</em> to <em>Learning to Allocate Intelligence in Physical Time</em>.</p>
+</blockquote>
+
+<section class="chapter" id="chapter-1" aria-labelledby="heading-1"><h2 lang="en" id="heading-1">1. Introduction: Why Embodied Intelligence Is Not Language Intelligence</h2>
+<p>For a frontier language or vision-language model, returning a correct answer or a working piece of code can complete a task in the digital world. For a robot, <strong>knowing the correct answer is only the beginning</strong>.</p>
+<p>The robot must turn an abstract decision into a continuous sequence of precise movements before a physical deadline. Consider a drinking glass that has just started to tip.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What it takes to catch a tipping glass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generalization</strong></td>
+<td>Recognize that the glass is unstable and infer that it needs to be caught or righted.</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Estimate the glass's instantaneous pose and center of mass. Choose where to make contact, in which direction, and with how much grip force.</td>
+</tr>
+<tr>
+<td><strong>Reactivity</strong></td>
+<td>Sense the change, decide, and make contact within the few hundred milliseconds before gravity tips the glass over.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Failure at any one of these steps can cost the entire task.</p>
+<blockquote>
+<p><strong>Whether an embodied action is correct depends on what the robot does, how it does it, and when it takes effect.</strong></p>
+</blockquote>
+<p>This distinction between digital and embodied intelligence is the starting point for <strong>the GPR Trilemma</strong>.</p>
+</section>
+<section class="chapter" id="chapter-2" aria-labelledby="heading-2"><h2 lang="en" id="heading-2">2. The GPR Trilemma: Definition and Boundaries</h2>
+<p>An ideal embodied system would combine <strong>cognitive, physical, and temporal intelligence</strong>. Each has a distinct operational meaning.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Attribute</th>
+<th>Capability</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generalization</strong></td>
+<td>Cognitive intelligence</td>
+<td>Adapt to unfamiliar tasks, objects, layouts, and physical conditions.</td>
+<td>Can the robot work out what to do?</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Physical intelligence</td>
+<td>Produce the intended change in physical state accurately, stably, and repeatedly.</td>
+<td>Can it carry out the action correctly?</td>
+</tr>
+<tr>
+<td><strong>Reactivity</strong></td>
+<td>Temporal intelligence</td>
+<td>Detect change and correct ongoing behavior within the available physical window.</td>
+<td>Can it respond in time?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Why call it a trilemma?</h3>
+<p>Our central empirical observation is that <strong>under fixed training data, compute, sensing bandwidth, and physical deadlines, current systems struggle to attain the best open-world generalization, manipulation precision, and real-time feedback performance simultaneously</strong>.</p>
+<p>Examples from 2026 illustrate the imbalance.</p>
+<ul>
+<li>A robot-use agent built on <strong>GPT-6 Astra</strong> or <strong>Claude Fable 5.2</strong> can interpret complex combinations of instructions and write manipulation programs without fine-tuning. Reliable insertion remains difficult when contact geometry deforms on a millisecond time scale.</li>
+<li>A specialist policy fine-tuned with force-control reinforcement learning on a real robot can assemble parts with submillimeter precision. Large changes in material, background, or viewpoint can quickly degrade that performance.</li>
+<li>On a familiar task, a world-action model can use long-horizon prediction to adapt its trajectory when physical conditions change. Its ability to transfer that skill to an unfamiliar task remains limited. Multi-step denoising and video generation can nevertheless delay its response to a moving target or an unexpected external force.</li>
+</ul>
+<blockquote>
+<p><strong>Scope &amp; Precedents</strong><br>
+We propose the GPR Trilemma as an <strong>empirical trade-off hypothesis</strong> about resource-constrained systems. A mathematical impossibility theorem would be a stronger claim. The quantity of interest is the <strong>GPR Pareto frontier</strong> for a given resource budget. Better data, compute, architectures, and sensors can move that frontier outward.<br>
+Several lines of research already address parts of this tension. <strong>Gemini Robotics ER</strong> explores general reasoning, interactive response, and dexterity together. <strong>Flow2Act</strong> examines trade-offs among action prediction efficiency, geometric grounding accuracy, and robustness to perturbations. Our contribution is to trace the mechanisms behind these tensions, use them to explain the differences among VLAs, WAMs, and agentic robotics (model, harness, and RUA), and derive a falsifiable research agenda.</p>
+</blockquote>
+<p>In the profiles below, generalization refers to transfer to unfamiliar tasks and settings. Of the three approaches, the agent generalizes best and responds most slowly. All three can manipulate objects accurately on familiar tasks, with VLAs and WAMs achieving finer positioning than the agent.</p>
+<figure class="figure" id="figure-1" aria-labelledby="figure-title-1"><figcaption><span class="fig-num">Fig. 01</span><h4 id="figure-title-1" lang="en">The GPR Pareto Frontier</h4><span class="fig-desc">Qualitative illustration</span></figcaption><div class="figure-body" data-figure="1"></div></figure></section>
+<section class="chapter" id="chapter-3" aria-labelledby="heading-3"><h2 lang="en" id="heading-3">3. Generalization: From Semantic to Physical</h2>
+<p>Few terms in embodied intelligence are used as often, or with as many different meanings, as “generalization.” At least five progressively more demanding capabilities fall under that name.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What must transfer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semantic generalization</strong></td>
+<td>Understanding of unfamiliar instructions, abstract concepts, and object functions.</td>
+</tr>
+<tr>
+<td><strong>Object generalization</strong></td>
+<td>Manipulation of novel object categories and variations in geometry or appearance.</td>
+</tr>
+<tr>
+<td><strong>Spatial generalization</strong></td>
+<td>Adaptation to new layouts, camera viewpoints, and spatial configurations.</td>
+</tr>
+<tr>
+<td><strong>Skill generalization</strong></td>
+<td>Composition of familiar primitive skills to solve an unfamiliar, long-horizon task.</td>
+</tr>
+<tr>
+<td><strong>Physical generalization</strong></td>
+<td>Adaptation to changes in mass distribution, friction, stiffness, contact relationships, and dynamics.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A particularly consequential gap lies between <strong>semantic and physical generalization</strong>. Internet and code data teach a multimodal foundation model what scissors are and how a screwdriver is used. Understanding an object's name and function offers little evidence that the model has learned the torque, friction cone, or evolving contact dynamics that govern its use.</p>
+<h3>Where the major approaches get their generalization in 2026</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Representative work in 2026</th>
+<th>Source of generalization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Large-scale robot pretraining and VLAs</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.5</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> / <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>π</mi><mn>0.6</mn><mo>∗</mo></msubsup></mrow><annotation encoding="application/x-tex">\pi^*_{0.6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9368em;vertical-align:-0.2481em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.6</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span></span></span></span> / <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.7</mn></msub></mrow><annotation encoding="application/x-tex">\pi_{0.7}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.7</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, GR00T N1.7, LingBot-VLA 2.0</td>
+<td>Heterogeneous cross-embodiment data, post-training recipes, and multi-view subgoal generation broaden skill coverage.</td>
+</tr>
+<tr>
+<td><strong>World-action learning (WAM)</strong></td>
+<td>DreamZero, LingBot-VA, CSWAM, VLA-JEPA</td>
+<td>Large video corpora and latent state transitions supply priors over physical dynamics and counterfactual interactions.</td>
+</tr>
+<tr>
+<td><strong>Agentic robotics (frontier models, harnesses, and RUAs)</strong></td>
+<td>GPT-6 Astra, Claude Fable 5.2, PyRUA-Lean, Robo-Harness K1</td>
+<td>As described in <em>Agentic Robotics: A Functional Perspective</em>, general-purpose models, perception-enhancing harnesses, and native tool calls let RUAs handle open-ended tasks.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The representation problem: abstraction and sensitivity to control</h3>
+<p>Generalization and fine control place different demands on a learned representation.</p>
+<ul>
+<li><strong>Semantic invariance.</strong> A model must ignore task-irrelevant changes in background, texture, and lighting to generalize.</li>
+<li><strong>Physical equivariance.</strong> For precise control, its representation must respond systematically to small changes in 3D pose, geometry, and contact state that alter the physical interaction.</li>
+</ul>
+<p>Two observations can nearly coincide in a semantic embedding and still require very different forces and trajectories. What limits control is how much <strong>action-relevant information</strong> survives in the visual features.</p>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 1:</strong> <em>Semantic generalization does not necessarily translate into physical generalization.</em><br>
+A gain in recognizing what an object is need not improve the robot's ability to handle it.</p>
+</blockquote>
+</section>
+<section class="chapter" id="chapter-4" aria-labelledby="heading-4"><h2 lang="en" id="heading-4">4. Precision: From Success Rate to Physical Mastery</h2>
+<p>VLA and WAM evaluations commonly report a single <strong>success rate</strong>. The same 99% success rate can conceal very different physical demands.</p>
+<ul>
+<li><strong>Putting an apple in a basket</strong> requires coarse localization and release.</li>
+<li><strong>Setting a glass down at a designated point</strong> requires more precise control of its 3D pose.</li>
+<li><strong>Inserting a part into a close-fitting assembly hole</strong> requires submillimeter alignment, contact-force sensing, and compliant control.</li>
+</ul>
+<p>A useful account of <strong>precision</strong> distinguishes five capabilities.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spatial precision</strong></td>
+<td>Accurately sense and estimate 3D geometry and relative pose.</td>
+</tr>
+<tr>
+<td><strong>Action precision</strong></td>
+<td>Control end-effector and joint trajectories and postures accurately.</td>
+</tr>
+<tr>
+<td><strong>Contact precision</strong></td>
+<td>Manage contact, collisions, and friction stably using force or tactile feedback.</td>
+</tr>
+<tr>
+<td><strong>Temporal precision</strong></td>
+<td>Time action transitions and force application accurately.</td>
+</tr>
+<tr>
+<td><strong>Repeatability</strong></td>
+<td>Maintain low variance and stable performance over repeated executions.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Skill breadth versus skill depth</h3>
+<p>Classical approaches such as visual servoing, model predictive control (MPC), and variable impedance control achieve high precision within known dynamics. Open-ended semantic transfer lies outside their usual scope. Two lines of work are pushing learned manipulation further in 2026. One incorporates six-axis wrench measurements or tactile signals into policies and value estimation. <strong>Facet-0</strong>, for example, uses an action–wrench critic to evaluate an action together with its contact-force consequences. <strong>ForceVLA / ForceFlow</strong> also explore force-aware action. The other line uses online reinforcement learning on real robots and residual corrections to make particular skills highly reliable, as in <strong>HiL-ResRL</strong>, <strong>RL-100</strong>, and <strong>RECAP</strong>.</p>
+<p>For generalist VLAs and RUAs, the question is <strong>how to expand skill coverage while preserving precision within each skill</strong>. On benchmarks such as <strong>LIBERO-Plus</strong>, substantial geometry shifts and perturbations can erode the precision and robustness of generalist policies that exceed 95% success under standard conditions.</p>
+<figure class="figure" id="figure-2" aria-labelledby="figure-title-2"><figcaption><span class="fig-num">Fig. 02</span><h4 id="figure-title-2" lang="en">Skill Breadth vs. Skill Depth</h4><span class="fig-desc">Qualitative curves, not measured data</span></figcaption><div class="figure-body" data-figure="2"></div></figure><p>This raises a scaling question. <strong>Do skill breadth and depth obey the same scaling law?</strong> A large, heterogeneous offline dataset can expose a model to many tasks. Mastery of a contact-rich skill often calls for dense sampling of local states, high-frequency tactile or force feedback, and online trial and error in a real physical loop.</p>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 2:</strong> <em>Knowing more skills is not equivalent to mastering every skill.</em><br>
+An account of general-purpose embodied intelligence should report both the number of skills and the physical precision attainable within each.</p>
+</blockquote>
+</section>
+<section class="chapter" id="chapter-5" aria-labelledby="heading-5"><h2 lang="en" id="heading-5">5. Reactivity: From Inference Speed to Physical Time</h2>
+<p><strong>Reactivity helps explain a central difference among agentic robotics, VLAs, and WAMs.</strong></p>
+<p>Neither the time for one forward pass nor the robot arm's travel speed tells us how quickly it can correct a disturbance. Five timing measurements answer distinct questions.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inference latency</strong></td>
+<td>Time required for one model forward pass.</td>
+</tr>
+<tr>
+<td><strong>Action throughput</strong></td>
+<td>Number of action steps generated per unit time.</td>
+</tr>
+<tr>
+<td><strong>Time to first action</strong></td>
+<td>Delay from acquiring an observation to producing the first effective action.</td>
+</tr>
+<tr>
+<td><strong>Closed-loop frequency</strong></td>
+<td>Rate at which the system updates a decision using a fresh observation.</td>
+</tr>
+<tr>
+<td><strong>Reaction latency</strong></td>
+<td>End-to-end time from an environmental disturbance to an effective physical correction.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reaction latency</strong> is the measure that matters when a glass starts to slip. A model that predicts 32 action steps in 400 ms has a throughput of 80 actions per second. Establishing an 80 Hz feedback loop would also require the policy to take a fresh observation into account every 12.5 ms.</p>
+<h3>Three computational paths and their time costs</h3>
+<figure class="figure" id="figure-3" aria-labelledby="figure-title-3"><figcaption><span class="fig-num">Fig. 03</span><h4 id="figure-title-3" lang="en">The Physical Clock</h4><span class="fig-desc">Illustrative time windows</span></figcaption><div class="figure-body" data-figure="3"></div></figure><ol>
+<li><strong>Agentic robotics (frontier model, harness, and RUA): Think and orchestrate, then act.</strong><br>
+<em>Agentic Robotics: A Functional Perspective</em> (<code>arXiv:2611.39572</code>) describes how agentic robotics has grown beyond language-based planning. Its functional architecture includes the <strong>model</strong> that reasons, <strong>data</strong> gathered through experience, the <strong>environment</strong> for simulation and physical interaction, and the <strong>harness</strong> that executes and monitors work. Foundation models such as <strong>GPT-6 Astra</strong> and <strong>Claude Fable 5.2</strong> supply reasoning and programming. <strong>Robo-Harness K1</strong> and <strong>Show-Harness</strong> augment perception, while robot-use agents such as <strong>PyRUA-Lean</strong> and <strong>OpenRUA</strong> orchestrate tools. On long-horizon and compositional benchmarks such as <strong>RoboDojo</strong> and <strong>RoboMME</strong>, these systems show substantial generalization gains over conventional policies.<br>
+<strong>Even a capable harness pays for elapsed physical time.</strong> Repeated visual inspections, code generation, tool calls, and failure diagnosis can produce round trips lasting seconds or tens of seconds. Task-level and code-level feedback operate on a different clock from contact control. An RUA may generate a cleanup procedure after a glass spills while missing the 50 ms window in which fingertip shear force could have arrested the slip.</li>
+<li><strong>VLA: Act directly.</strong><br>
+A VLA combines visual perception, language understanding, and action generation in one policy. Action chunking smooths trajectories and amortizes inference costs across several steps. It introduces two timing problems.</li>
+</ol>
+<ul>
+<li><strong>Observation staleness.</strong> Later actions in a chunk can depend on an observation that is already hundreds of milliseconds old.</li>
+<li><strong>Action commitment.</strong> Until the current chunk finishes, interrupting and correcting the planned trajectory can be difficult.</li>
+</ul>
+<p>Asynchronous inference can predict the next chunk while the current one executes. This improves <strong>continuity</strong>, but establishing <strong>reactivity</strong> requires showing that a fresh observation changes the ongoing action. An arm can move smoothly throughout a disturbance and still follow its old plan.</p>
+<ol start="3">
+<li><strong>WAM: Imagine, then act.</strong><br>
+World-action models such as <strong>DreamZero</strong> and <strong>LingBot-VA</strong> predict future visual states or latent dynamics to guide action. Within a familiar task, prediction can keep the trajectory physically consistent as conditions change. Transfer to unfamiliar tasks remains limited. Explicit prediction also costs time, and the resulting lag can magnify errors on a moving target. This trade-off has shaped the 2026 debate about WAM architectures.</li>
+</ol>
+<ul>
+<li><strong>FastWAM</strong> learns video and action jointly during training, then skips future-video generation at deployment to reduce latency.</li>
+<li><strong>Faster-WAM</strong>, <strong>CSWAM</strong>, and <strong>Streaming-WAM</strong> report that dropping future representations entirely at inference can impair generalization under strong out-of-distribution (OOD) shifts. Lightweight conditioning on future latents, retrieval of historical semantics, and asynchronous streaming denoising offer ways to retain foresight within a shorter computation budget.</li>
+</ul>
+<p><strong>When does predicting the future buy enough decision quality to justify its delay?</strong> The answer depends on how quickly the current physical state is changing.</p>
+<p>Each approach therefore spends its time differently.</p>
+<ul>
+<li><strong>Agentic robotics (model, harness, and RUA)</strong> handles cross-task orchestration and complex reasoning, with a time cost for each round of tools.</li>
+<li><strong>VLAs</strong> provide direct, end-to-end action, with limited capacity for explicit simulation and complex error recovery.</li>
+<li><strong>WAMs</strong> use prediction to avoid physical mistakes, consuming part of the window in which the robot must respond.</li>
+</ul>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 3:</strong> <em>The physical world does not pause while the model is thinking.</em><br>
+The clock keeps running while the system reasons, writes code, or renders future frames. A decision that arrives after the physical deadline can fail even when the planned action was correct.</p>
+</blockquote>
+<h3>Pairwise tensions and the current landscape</h3>
+<p>Each pair of GPR dimensions exposes a different competition for resources.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Tension</th>
+<th>Mechanism</th>
+<th>Technical question or bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generalization <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>↔</mo></mrow><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">↔</span></span></span></span> precision</strong></td>
+<td>Semantic abstraction competes with physical information retention.</td>
+<td>Do VLM or RUA features discard fine geometry or force information? Can a generalist match specialist precision?</td>
+</tr>
+<tr>
+<td><strong>Generalization <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>↔</mo></mrow><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">↔</span></span></span></span> reactivity</strong></td>
+<td>Deeper reasoning consumes the physical time budget.</td>
+<td>Multi-round reasoning, harness calls, and explicit future-video generation add latency.</td>
+</tr>
+<tr>
+<td><strong>Precision <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>↔</mo></mrow><annotation encoding="application/x-tex">\leftrightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">↔</span></span></span></span> reactivity</strong></td>
+<td>Computation quality, observation freshness, and high-frequency feedback compete.</td>
+<td>Diffusion or flow-matching steps take time, chunked observations age, and force control may require kilohertz updates.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These trade-offs can also admit joint gains. Faster feedback often improves precision, and better 3D features can improve both spatial generalization and localization. <strong>Under a fixed budget, different mechanisms compete for information fidelity, training coverage, compute, and feedback bandwidth.</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>Representative systems in 2026</th>
+<th>Principal strength</th>
+<th>Principal bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Classical Control</strong></td>
+<td>MPC / variable impedance control</td>
+<td>High precision and kilohertz-rate feedback</td>
+<td>Limited open-world semantic and task generalization</td>
+</tr>
+<tr>
+<td><strong>Specialist Policy</strong></td>
+<td>Facet-0 / HiL-ResRL</td>
+<td>Accurate contact within a skill and strong online adaptation</td>
+<td>Narrow coverage and costly transfer across tasks</td>
+</tr>
+<tr>
+<td><strong>Agentic RUA + Harness</strong></td>
+<td>GPT-6 Astra / Claude Fable 5.2 + K1 / PyRUA-Lean</td>
+<td>Strong open-world task generalization through programming and tool composition. Existing skills give good manipulation precision.</td>
+<td>Reasoning and tool calls delay physical corrections. Fine positioning trails VLAs and WAMs.</td>
+</tr>
+<tr>
+<td><strong>Generalist VLA</strong></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>0.5</mn></msub></mrow><annotation encoding="application/x-tex">\pi_{0.5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.5</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> / <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>π</mi><mn>0.6</mn><mo>∗</mo></msubsup></mrow><annotation encoding="application/x-tex">\pi^*_{0.6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9368em;vertical-align:-0.2481em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-2.4519em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.6</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2481em;"><span></span></span></span></span></span></span></span></span></span> / GR00T N1.7 / LingBot-VLA 2.0</td>
+<td>Precise manipulation on familiar tasks with low-latency action generation</td>
+<td>Weak generalization to unfamiliar tasks and settings</td>
+</tr>
+<tr>
+<td><strong>Explicit WAM</strong></td>
+<td>DreamZero / LingBot-VA</td>
+<td>Predicted object motion supports precise alignment on familiar tasks</td>
+<td>Weak open-world task generalization. Explicit prediction delays responses to disturbances.</td>
+</tr>
+<tr>
+<td><strong>Efficient / Streaming WAM</strong></td>
+<td>Faster-WAM / CSWAM / Streaming-WAM</td>
+<td>Precise manipulation on familiar tasks with faster, streaming predictions</td>
+<td>Weak open-world task generalization and limited long-horizon tool use</td>
+</tr>
+<tr>
+<td><strong>Adaptive Foundation System</strong></td>
+<td>Dynamic scheduling across time scales</td>
+<td>State-dependent composition of heterogeneous modules</td>
+<td>Routing, temporal coordination, and cross-scale credit assignment</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="figure-4" aria-labelledby="figure-title-4"><figcaption><span class="fig-num">Fig. 04</span><h4 id="figure-title-4" lang="en">The 2026 Paradigm Landscape</h4><span class="fig-desc">Qualitative profiles, not measured rankings</span></figcaption><div class="figure-body" data-figure="4"></div></figure><p>The diversity of approaches in 2026 is consistent with progress along different parts of the GPR Pareto frontier. <strong>A VLA, a WAM, and an agentic RUA can play distinct roles within the same embodied system.</strong></p>
+</section>
+<section class="chapter" id="chapter-6" aria-labelledby="heading-6"><h2 lang="en" id="heading-6">6. Beyond the Trilemma: Four Paradigm Shifts</h2>
+<p>Moving the GPR Pareto frontier outward requires changes in four areas: representation, learning, inference, and system architecture.</p>
+<h3>6.1 Representation: From a Single Latent Space to Control-Oriented Representations</h3>
+<blockquote>
+<p><em>How can a robot preserve physical specificity while generalizing over semantics?</em></p>
+</blockquote>
+<p>Many systems ask one multimodal backbone to carry all relevant information. Yet the granularity a robot needs changes over the course of a task.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Information it must carry</th>
+<th>Research directions in 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semantic</strong></td>
+<td>Object categories, task intent, common sense, and functional constraints</td>
+<td>Semantic encoders in frontier VLMs and RUAs</td>
+</tr>
+<tr>
+<td><strong>Geometric</strong></td>
+<td>Depth, cross-view 3D structure, and relative pose</td>
+<td>Integrating feedforward geometry foundation models such as <strong>VGGT-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Ω</span></span></span></span></strong> and <strong>3D-Mix</strong></td>
+</tr>
+<tr>
+<td><strong>Dynamic</strong></td>
+<td>Motion trends, physical interactions, and future state evolution</td>
+<td><strong>VLA-JEPA</strong>, <strong>GWM-VLA</strong>, and <strong>JEPA4R</strong>, including latent planning over 4D point clouds</td>
+</tr>
+<tr>
+<td><strong>Contact</strong></td>
+<td>Contact forces, friction, slip, and proprioception</td>
+<td>Visuotactile encoders and torque-prediction heads</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>Executable control variables aligned with robot kinematics and dynamics</td>
+<td>Continuous flow matching and action-residual representations</td>
+</tr>
+</tbody>
+</table></div>
+<p>The research question is how representations at different levels can share priors, remain complementary, and be accessed when needed. A useful representation ignores irrelevant changes in appearance while retaining the geometry, dynamics, and contact details that determine whether the action succeeds.</p>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 4:</strong> <em>Generalize over what does not matter, preserve what matters for action.</em><br>
+For control, a representation should be invariant to task-irrelevant variation and sensitive to physical details that change the required action.</p>
+</blockquote>
+<h3>6.2 Learning: A Feedback Loop Between Skill Breadth and Depth</h3>
+<blockquote>
+<p><em>How can a robot learn both broadly and deeply?</em></p>
+</blockquote>
+<p>General-purpose pretraining and fine skill acquisition call for different learning mechanisms. We propose a <strong>generalist–specialist learning loop</strong>.</p>
+<ol>
+<li><strong>Large-scale pretraining builds breadth.</strong> Combine internet-scale multimodal knowledge, human video, and heterogeneous cross-embodiment data to learn broad semantic and physical priors.</li>
+<li><strong>Online specialist RL and self-improvement build depth.</strong> For difficult, contact-rich tasks, use online reinforcement learning in the real environment, including residual RL and force-aware value estimation. Agent-driven data collection and skill refinement can push individual skills toward their precision limits.</li>
+<li><strong>Distillation and skill composition return those gains to the generalist.</strong> Policy distillation, continual learning, and libraries of executable skills and programs let the general system reuse the specialist's precision.</li>
+</ol>
+<figure class="figure" id="figure-5" aria-labelledby="figure-title-5"><figcaption><span class="fig-num">Fig. 05</span><h4 id="figure-title-5" lang="en">The Generalist–Specialist Loop</h4><span class="fig-desc">Learning across breadth and depth</span></figcaption><div class="figure-body" data-figure="5"></div></figure><blockquote class="insight">
+<p><strong class="insight-label">Insight 5:</strong> Scaling embodied intelligence requires increasing both the range of skills a robot can perform and the proficiency it can attain within each skill.</p>
+</blockquote>
+<h3>6.3 Inference: From Fixed Computation to Adaptive Computation</h3>
+<blockquote>
+<p><em>When should robots think, imagine, or directly act?</em></p>
+</blockquote>
+<p>Current policies and harnesses often apply the same inference pipeline to almost every frame in an episode. Physical difficulty and urgency vary sharply within that episode. Reaching through free space may need only a lightweight policy. Occlusion and contact alignment can warrant additional sensing or prediction. A sudden slip may leave time only for a reflex.</p>
+<figure class="figure" id="figure-6" aria-labelledby="figure-title-6"><figcaption><span class="fig-num">Fig. 06</span><h4 id="figure-title-6" lang="en">Adaptive Computation in an Episode</h4><span class="fig-desc">Illustrative grasp and assembly episode</span></figcaption><div class="figure-body" data-figure="6"></div></figure><p>This observation motivates five forms of adaptive inference.</p>
+<ul>
+<li><strong>Adaptive reasoning.</strong> Decide whether to invoke explicit foundation-model reasoning and how many reasoning tokens to allocate.</li>
+<li><strong>Adaptive imagination.</strong> Use state uncertainty to decide whether to invoke a WAM and how far ahead to predict.</li>
+<li><strong>Adaptive denoising.</strong> Adjust the number of diffusion or flow-matching steps to the precision the state requires.</li>
+<li><strong>Adaptive action horizon.</strong> Vary the length of an action chunk and the number of steps actually executed as the environment changes.</li>
+<li><strong>Adaptive intervention.</strong> Decide in real time whether to continue, interrupt, or replan.</li>
+</ul>
+<p><em>Learning Robot Metareasoning</em> (<code>arXiv:2610.23662</code>), published in late 2026, reports that a semi-Markov decision process and reinforcement learning can allocate a planner's compute dynamically and outperform the fixed-budget baselines evaluated. The next step is to extend this metareasoning from one planner to <strong>scheduling across heterogeneous embodied modules</strong>.</p>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 6:</strong> <em>Intelligence should not be uniformly expensive.</em><br>
+An easy reach and an uncertain contact need different computation budgets, even within the same episode.</p>
+</blockquote>
+<h3>6.4 Architecture: From Foundation Model to Foundation System</h3>
+<p>Our central architectural claim is that <strong>a system can coordinate generalization, precision, and reactivity asynchronously across models, forward passes, and physical time scales</strong>.</p>
+<figure class="figure" id="figure-7" aria-labelledby="figure-title-7"><figcaption><span class="fig-num">Fig. 07</span><h4 id="figure-title-7" lang="en">The Foundation System</h4><span class="fig-desc">Asynchronous control across time scales</span></figcaption><div class="figure-body" data-figure="7"></div></figure><p>Several systems in 2026 already exhibit aspects of this architecture.</p>
+<ul>
+<li><strong>Figure Helix 02</strong> separates a slow semantic System 2, a 200 Hz whole-body System 1 policy, and a 1 kHz System 0 motion prior.</li>
+<li><strong>Gemini Robotics ER</strong> coordinates high-level embodied reasoning and progress monitoring asynchronously with low-level action policies.</li>
+<li><strong>AR-WAM and DynaHarness</strong> explore decoupling and adaptive monitoring across agent planning, dynamic physical harnesses, and lightweight, visually conditioned WAMs.</li>
+</ul>
+<p>A designer can assign responsibilities and invocation frequencies by hand. Learning when to change those assignments takes the architecture a step further. We see four stages.</p>
+<ol>
+<li><strong>Monolithic intelligence.</strong> One model handles perception, reasoning, and execution.</li>
+<li><strong>Hierarchical intelligence.</strong> A fixed division of responsibility separates high-level planning and low-level control.</li>
+<li><strong>Asynchronous intelligence.</strong> Modules run independently at different physical time scales.</li>
+<li><strong>Adaptive intelligence.</strong> The system learns when to activate, combine, switch, or urgently interrupt its modules.</li>
+</ol>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 7:</strong> <em>General-purpose intelligence does not necessarily require a single general-purpose model.</em><br>
+A system can acquire general embodied capabilities by learning a <strong>general way to organize specialist skills</strong>.</p>
+</blockquote>
+</section>
+<section class="chapter" id="chapter-7" aria-labelledby="heading-7"><h2 lang="en" id="heading-7">7. Learning to Allocate Intelligence: Agentic RL & Evaluation</h2>
+<p>Moving from one policy to a foundation system with several interacting modules changes what the robot must learn.</p>
+<h3>7.1 From Learning to Act to Learning to Allocate Intelligence</h3>
+<p>Suppose a robot has a set of heterogeneous decision modules, perception tools, and physical skills.</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">T</mi><mo>=</mo><mo stretchy="false">{</mo><mtext>Frontier RUA</mtext><mo separator="true">,</mo><mtext>VLA</mtext><mo separator="true">,</mo><mtext>WAM</mtext><mo separator="true">,</mo><mtext>Geometric/Grasp Tools</mtext><mo separator="true">,</mo><mtext>Specialist Policy</mtext><mo separator="true">,</mo><mtext>Controller</mtext><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\mathcal{T} = \{ \text{Frontier RUA}, \text{VLA}, \text{WAM}, \text{Geometric/Grasp Tools}, \text{Specialist Policy}, \text{Controller} \}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.25417em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord">Frontier RUA</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">VLA</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">WAM</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Geometric/Grasp Tools</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Specialist Policy</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Controller</span></span><span class="mclose">}</span></span></span></span></span></div>
+<p>Traditional robot learning seeks an action policy.</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>∼</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a_t \sim \pi_\theta(a \mid s_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>In a foundation system, <strong>agentic robot learning</strong> must also learn an allocation policy.</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>k</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>h</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>π</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo separator="true">,</mo><mi>h</mi><mo separator="true">,</mo><mi>b</mi><mo>∣</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k_t, h_t, b_t) \sim \pi_\phi(k, h, b \mid s_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">ϕ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>Here <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>t</mi></msub><mo>∈</mo><mi mathvariant="script">T</mi></mrow><annotation encoding="application/x-tex">k_t \in \mathcal{T}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.25417em;">T</span></span></span></span> selects a module or harness tool, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> determines the action horizon, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">b_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> sets the compute budget. The robot learns both how to act and <strong>how to choose the mechanism that produces an action</strong>.</p>
+<h3>7.2 Time-Aware Tool Selection and a Two-Critic Model</h3>
+<p>Under a physical deadline, one conceptual expression for the utility of invoking module <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> is</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>τ</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><mi>μ</mi><mtext> </mtext><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><mi>η</mi><mtext> </mtext><mi>C</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(s, k) = Q(s, k) - \lambda(s)\,\tau(s, k) - \mu\, R(s, k) - \eta\, C(s, k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span></span></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Physical and decision-theoretic meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(s, k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span></td>
+<td>Expected task benefit from invoking module <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau(s, k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span></td>
+<td>End-to-end delay from invocation to an effective physical response.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lambda(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span></td>
+<td><strong>State-dependent urgency</strong>, or how sensitive the current physical state is to delay.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(s, k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span></td>
+<td>Risk of task failure or physical harm.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(s, k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span></span></span></span></td>
+<td>Additional computation and energy cost.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The crucial term is the <strong>state-dependent cost of time</strong>. For the interactive demonstration, we use exponential time discounting, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mtext>demo</mtext></msub><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>τ</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U_{\text{demo}}(s,k) = Q(s,k)\exp(-\lambda(s)\tau(s,k))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">demo</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">))</span></span></span></span>. Varying urgency <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lambda(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span> can change which mechanism has the highest utility. At <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1.0</mn><msup><mtext> s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda(s) = 1.0\text{ s}^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1.0</span><span class="mord"><span class="mord text"><span class="mord"> s</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>, the illustrative parameters give the following values.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Candidate mechanism</th>
+<th>Assumed benefit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></th>
+<th>Response delay <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></th>
+<th>Discounted utility (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.0</mn><msup><mtext> s</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda = 1.0\text{ s}^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1.0</span><span class="mord"><span class="mord text"><span class="mord"> s</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fast VLA</strong></td>
+<td>0.65</td>
+<td>50 ms</td>
+<td><strong>0.618</strong> (highest utility)</td>
+</tr>
+<tr>
+<td><strong>Efficient / Streaming WAM</strong></td>
+<td>0.85</td>
+<td>400 ms</td>
+<td>0.570</td>
+</tr>
+<tr>
+<td><strong>Frontier RUA + Harness</strong></td>
+<td>0.98</td>
+<td>2000 ms</td>
+<td>0.133</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="figure-8" aria-labelledby="figure-title-8"><figcaption><span class="fig-num">Simulator</span><h4 id="figure-title-8" lang="en">Time-Aware Intelligence Allocator</h4><span class="fig-desc">Exponential time discounting</span></figcaption><div class="demo-equation"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mtext>demo</mtext></msub><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>τ</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U_{\text{demo}}(s,k) = Q(s,k)\exp(-\lambda(s)\tau(s,k))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">demo</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord">−</span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">))</span></span></span></span></div><div class="figure-body" data-figure="8"></div></figure><p>Module calls take different amounts of time, making a <strong>semi-Markov decision process (SMDP)</strong> a natural way to model scheduling. For episode-level reinforcement learning, we propose <strong>two critics</strong>.</p>
+<ul>
+<li><strong>Environment critic.</strong> Estimate the current physical state, task progress, potential failure risk, and time urgency <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lambda(s)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">λ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span>.</li>
+<li><strong>Tool critic.</strong> Estimate each module's actual benefit, real latency, and invocation risk in the current state.</li>
+</ul>
+<p>Safety-critical protections and high-frequency reflexes require independent hard constraints in System 0, so exploration by the high-level scheduler stays within physical safety limits. The research problem is <strong>credit assignment and dynamic resource allocation across heterogeneous forms of intelligence</strong>. Adding more tools to a harness does little to answer which tool deserves credit for a successful episode.</p>
+<blockquote class="insight">
+<p><strong class="insight-label">Insight 8:</strong> <em>Learning to act is not enough. Robots must also learn how to allocate intelligence.</em></p>
+</blockquote>
+<h3>7.3 Evaluation: A Falsifiable Joint GPR Protocol</h3>
+<p>An average success rate along one dimension cannot tell us whether a system has pushed out the GPR frontier. Building on the evaluation directions explored by <strong>LIBERO-Plus</strong>, <strong>RoboTwin 2.0</strong>, and <strong>RoboDojo</strong> in 2026, we propose a joint <strong>GPR evaluation protocol</strong>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Article comparison table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Stress test</th>
+<th>Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generalization (G)</strong></td>
+<td>Introduce novel objects and task combinations, then perturb viewpoints and dynamics.</td>
+<td>OOD success rate</td>
+</tr>
+<tr>
+<td><strong>Precision (P)</strong></td>
+<td>Tighten target tolerances and increase contact or assembly difficulty.</td>
+<td>Pose error, force error</td>
+</tr>
+<tr>
+<td><strong>Reactivity (R)</strong></td>
+<td>Inject inference delays, move targets, and apply unexpected external forces.</td>
+<td>Reaction latency, deadline miss rate</td>
+</tr>
+<tr>
+<td><strong>Resource constraints</strong></td>
+<td>Match hardware, compute, training budgets, and deployment budgets.</td>
+<td>FLOPs, wall-clock time</td>
+</tr>
+<tr>
+<td><strong>Joint capability</strong></td>
+<td>Increase difficulty along all three dimensions together.</td>
+<td><strong>Joint success rate</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>We define joint success as</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>ϵ</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Pr</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>S</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mi>E</mi><mo>≤</mo><mi>ϵ</mi><mo separator="true">,</mo><mtext> </mtext><mi>L</mi><mo>≤</mo><mi>d</mi><mtext>  </mtext><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">∣</mo><mrow></mrow><mtext>  </mtext><mi>g</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><annotation encoding="application/x-tex">J(g, \epsilon, d) = \Pr\Big(S = 1,\ E \le \epsilon,\ L \le d \;\Big\vert{}\; g\Big)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.09618em;">J</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ϵ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mop">Pr</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size2">(</span></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϵ</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.15em;"><span style="top:-3.15em;"><span class="pstrut" style="height:3.8em;"></span><span style="width:0.333em;height:1.800em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.800em" viewBox="0 0 333 1800"><path d="M145 15 v585 v600 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-600 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.65em;"><span></span></span></span></span></span></span><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord"><span class="delimsizing size2">)</span></span></span></span></span></span></div>
+<p>Here <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> is the generalization test condition, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span> the maximum permitted manipulation error, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> the response deadline. The trial counts as a joint success when the task succeeds, error stays within tolerance, and the response meets the deadline.</p>
+<p>Increasing the difficulty of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span>, tightening <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span>, and shortening <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> gives us a common scale on which to compare <strong>a single foundation model, a static hierarchy, an asynchronous multi-module system, and a dynamic scheduler trained with RL</strong>. If a single model consistently dominates the system architectures across those tests at the same resource budget, our hypothesis needs revision. That result would be as informative as a win for adaptive scheduling.</p>
+</section>
+<section class="chapter" id="chapter-8" aria-labelledby="heading-8"><h2 lang="en" id="heading-8">8. Conclusion: Four Open Questions</h2>
+<p>The <strong>GPR Trilemma</strong> links the competition among generalization, precision, and reactivity to concrete demands on representation, learning, computation, and feedback. The limits of a single model motivate a <strong>Foundation System</strong> and a new learning problem: <strong>how to allocate intelligence in physical time</strong>.</p>
+<p>Four questions remain for the next stage of embodied intelligence research.</p>
+<ol>
+<li><strong>When to Think?</strong> When does the task require a foundation model and harness to reason explicitly and orchestrate tools?</li>
+<li><strong>When to Imagine?</strong> When is it worth invoking a world model to predict the physical future?</li>
+<li><strong>When to Act?</strong> When can a robot trust its learned physical intuition and act immediately?</li>
+<li><strong>When to Interrupt?</strong> When should it abandon a trajectory, switch modules, or trigger replanning?</li>
+</ol>
+<blockquote>
+<p><strong>The challenge of embodied intelligence is not merely to build more intelligent models, but to learn how to organize and allocate intelligence under the constraints of physical reality.</strong><br>
+<strong>From <em>Learning to Act</em>, to <em>Learning to Allocate Intelligence in Physical Time</em>.</strong></p>
+</blockquote>
+</section>
+<footer class="article-end"><a href="#cover">↑ &nbsp; Back to cover</a><span>GPR // Pareto</span></footer>
+</div></div></article></main></body></html>
