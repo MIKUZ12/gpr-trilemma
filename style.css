@@ -43,12 +43,12 @@ button{background:transparent;border:1px solid var(--line)}
 .index-head{display:flex;justify-content:space-between;color:var(--ink);border-top:1px solid var(--soft);padding:13px 0 18px}
 .reader-index nav{display:grid;letter-spacing:.04em}.reader-index nav a{padding:9px 0;display:flex;align-items:center;gap:13px}.reader-index nav span{color:var(--mute)}.reader-index a:hover,.reader-index a[aria-current]{color:var(--ink)}.reader-index a[aria-current] span{color:var(--ink)}
 .back{display:inline-block;border-top:1px solid var(--line);margin-top:18px;padding-top:17px;font-size:10px}
-.manuscript{min-width:0;font-size:clamp(16px,1.22vw,18px);font-weight:300;line-height:1.75}
-.article-head,.abstract,.chapter>p,.chapter>h2,.chapter>h3,.chapter>blockquote,.chapter>ol,.chapter>ul,.chapter>.math-block{max-width:740px;margin-left:auto;margin-right:auto}
+.manuscript{width:min(100%,740px);min-width:0;margin-inline:auto;font-size:clamp(16px,1.22vw,18px);font-weight:300;line-height:1.75}
+.manuscript blockquote{margin-inline:0}
 .article-head{padding-bottom:27px}.article-head h2{font:300 clamp(36px,4vw,66px)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance;margin:0 0 15px}.article-head p{font-size:16px;color:var(--soft)}
 .abstract{margin-top:12px;padding:24px clamp(19px,3vw,36px);background:var(--panel);border:1px solid var(--fine)}
 .abstract strong:first-child{font:12px var(--mono);letter-spacing:.12em}.abstract p,.chapter blockquote p{margin:0}
-.chapter{padding-top:clamp(56px,6.5vw,98px);max-width:1040px;margin:auto;scroll-margin-top:0}
+.chapter{padding-top:clamp(56px,6.5vw,98px);scroll-margin-top:0}
 .chapter h2{font:300 clamp(35px,3.7vw,61px)/1.04 var(--display);letter-spacing:-.035em;padding-top:32px;border-top:1px solid var(--line);margin-top:0;margin-bottom:36px;text-wrap:balance}
 .chapter h3{font:400 clamp(21px,2vw,30px)/1.35 var(--display),sans-serif;letter-spacing:-.022em;margin-top:40px;margin-bottom:18px}
 .chapter>p{margin-top:17px;margin-bottom:17px}.manuscript strong{font-weight:550}.chapter li{margin:.6em 0}.chapter ul,.chapter ol{padding-left:1.5em}
@@ -56,12 +56,12 @@ button{background:transparent;border:1px solid var(--line)}
 .chapter blockquote.insight{position:relative;border:0;margin-top:28px;padding:21px 26px;background:#1b1b1b;color:var(--ink)}
 .insight::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(#7d9caa,#9d89a9,#a69580,#86988c)}
 .insight-label{display:block!important;color:var(--soft);margin-bottom:8px}.insight em{font-family:var(--display);font-size:1.28em}
-.table-wrap,.math-block{position:relative;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.table-wrap{margin:26px auto;max-width:1040px}
+.table-wrap,.math-block{position:relative;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.table-wrap{margin:26px 0}
 table{border-collapse:collapse;width:100%;font-size:.88em;line-height:1.6;text-align:left}
-th,td{padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--fine)}th{font-weight:500;background:var(--panel);border-top:1px solid var(--line);white-space:nowrap}
+th,td{padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--fine)}th{font-weight:500;background:var(--panel);border-top:1px solid var(--line)}
 td:first-child{min-width:130px}td{min-width:118px}.math-block{text-align:center;padding:12px 0}.katex{font-size:1.05em;color:var(--ink)}.math-block .katex-display{width:max-content;min-width:100%}code{font-family:var(--mono);font-size:.82em}
 .article-end{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:28px 0 45px;margin-top:60px;color:var(--soft)}
-.figure{width:100%;max-width:1040px;margin:35px auto;background:var(--panel);border:1px solid var(--fine);padding:clamp(15px,2.3vw,35px)}
+.figure{width:100%;margin:35px 0;background:var(--panel);border:1px solid var(--fine);padding:clamp(15px,2.3vw,35px)}
 .figure figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .fig-num,.fig-desc{font-size:11px;color:var(--soft)}.fig-desc{margin-left:auto;font-family:Inter,sans-serif;letter-spacing:.025em}
 .figure h4{font:300 clamp(23px,2.15vw,36px)/1.15 var(--display);letter-spacing:-.025em;margin:0}
